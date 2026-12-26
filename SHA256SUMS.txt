@@ -1,0 +1,2 @@
+7c8befda10b090541cb97754680d12dc18ed1c677f52d826437972b4923d1db5  OPCFinanceAgent_Portable_1.5.1_免安装版.zip
+bf5e8316e0fe10119012a4eb50169415d1cedb39958cfd1fac5f6d3c5a7ebeb8  OPCFinanceAgent_1.5.1_macOS_通用免安装版.zip

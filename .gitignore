@@ -1,0 +1,25 @@
+# 发布包不提交进 Git 历史，只作为 GitHub Release 附件分发
+*.zip
+*.tar.gz
+*.dmg
+*.pkg
+*.exe
+
+# 运行数据：绝不入库
+data/
+license.json
+trial.json
+license/
+本机机器码.txt
+*.tmp
+*手动-*
+每日-*
+恢复前-*
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+__MACOSX/

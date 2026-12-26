@@ -1,0 +1,45 @@
+---
+name: 文档 / 下载问题
+description: 下载包、校验值、使用说明或文档内容有误
+title: "[docs] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > 本仓库只托管产品说明与发布包下载，**不包含软件源码**。
+        > 激活码签发、换绑、续期、批量采购与报价请通过微信 **JiShangTech**（备注「OPC记账」）、公众号「**技赏科技JsTech**」或官网 https://jishangtech.com 联系我们。
+        > **请勿在 Issue 中粘贴真实发票、账套、激活码、机器码、许可证文件或个人信息。**
+  - type: input
+    id: version
+    attributes:
+      label: 产品版本与平台
+      placeholder: v1.5.1 / Windows 64 位 或 macOS 14 Apple 芯片
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 问题类型
+      options:
+        - 下载或解压失败
+        - SHA-256 校验不一致
+        - 使用说明 / 文档内容有误
+        - 链接失效或版本不一致
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 问题描述
+      description: 请描述现象、复现步骤与错误提示；涉及文件请给出 SHA-256 而非附件。
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认
+      options:
+        - label: 我确认本 Issue 未包含真实票据、账套、激活码、机器码、许可证或个人信息
+          required: true

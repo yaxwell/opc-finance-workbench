@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 获取激活码 / 续期 / 换绑 / 批量采购
+    url: https://www.jishangtech.com
+    about: 请通过官网 https://jishangtech.com、微信公众号「技赏科技JsTech」或微信 JiShangTech（备注「OPC记账」）联系我们。本仓库不包含源代码，也不在 Issue 中处理授权事务。
+  - name: 报告安全问题
+    url: https://github.com/yaxwell/opc-finance-workbench/security/advisories/new
+    about: 请勿在公开 Issue 中披露可利用细节；请通过 GitHub Security Advisory 私下报告，详见 SECURITY.md。
