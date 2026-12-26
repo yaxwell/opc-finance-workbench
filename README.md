@@ -44,7 +44,7 @@
 
 | 平台 | 发布文件 | 大小 | 系统要求 |
 | --- | --- | --- | --- |
-| Windows 64 位 | `OPCFinanceAgent_Portable_1.5.1_Windows-x64.zip` | 43.4 MB | Windows 64 位（x64），包内自带 Node.js 运行时，无需安装其他依赖 |
+| Windows 64 位 | `OPCFinanceAgent_Portable_1.5.1_Windows-x64.zip` | 43.5 MB | Windows 64 位（x64），包内自带 Node.js 运行时，无需安装其他依赖 |
 | macOS 通用 | `OPCFinanceAgent_1.5.1_macOS-universal.zip` | 87.2 MB | macOS 13.5 及以上，同时支持 Apple 芯片（arm64）与 Intel 64 位（x64） |
 
 > Release 附件名使用 ASCII；解压后的顶层目录分别为 `TransparentFinanceAgent/`（Windows，内含 `启动记账工作台.bat`）与 `技赏 OPC 记账工作台/`（macOS，内含 `启动记账工作台.command`）。
@@ -52,8 +52,8 @@
 **下载后请校验 SHA-256**（与 Release 附件 `SHA256SUMS.txt` 及仓库内 [`SHA256SUMS.txt`](SHA256SUMS.txt) 一致）：
 
 ```text
-7c8befda10b090541cb97754680d12dc18ed1c677f52d826437972b4923d1db5  OPCFinanceAgent_Portable_1.5.1_Windows-x64.zip
-bf5e8316e0fe10119012a4eb50169415d1cedb39958cfd1fac5f6d3c5a7ebeb8  OPCFinanceAgent_1.5.1_macOS-universal.zip
+ffd4f7138688920594f26c397e0e9604f04317cc9afb7200501bf6ee3183f2dd  OPCFinanceAgent_Portable_1.5.1_Windows-x64.zip
+0e8dca112e0c2dd591b94e4ab413effc880df95013b940daa78883464bcaf800  OPCFinanceAgent_1.5.1_macOS-universal.zip
 ```
 
 ```bash
@@ -138,7 +138,8 @@ Get-FileHash .\OPCFinanceAgent_Portable_1.5.1_Windows-x64.zip -Algorithm SHA256
 - 保存状态提示、并发写入冲突检查、自动快照与手动完整备份。
 - 修复零税额过账、已过账分录回显、期初更新、营业外收入重复计入、投资收益分类、冲减发生额、内部资金划转和征期截止日提前跳转等问题。
 - 申报简算条件提示、费用核对提示、买卖合同金额手动核对、底稿与账簿利润口径统一。
-- macOS 通用便携版：内置 arm64 与 x64 两套 Node.js 运行时；授权状态与数据落盘到 `~/Library/Application Support/JiShangOPC`；「关于」页文案与 Windows 版对齐为「申报底稿 + 人工填报」。
+- Windows 与 macOS「关于」页说明统一为「申报底稿 + 人工填报」：只生成本机核对底稿，不连接税务系统、不自动提交；两平台授权条款中的数据范围表述同步修正，macOS 包内补充 `版本说明.txt`。
+- macOS 13.5 及以上通用便携版：内置 Apple 芯片（arm64）与 Intel 64 位（x64）运行时；授权状态与数据落盘到 `~/Library/Application Support/JiShangOPC`。
 
 > 从 v1.5.0 升级：先关闭旧工作台并复制备份旧目录，将旧目录的 `data` 整个复制到尚未录入数据的新目录，不要覆盖有账目的目录；首次运行核对余额和凭证数量。旧版只留文件名的票据不能凭空还原原件，请保留旧发票。
 
@@ -156,7 +157,7 @@ Get-FileHash .\OPCFinanceAgent_Portable_1.5.1_Windows-x64.zip -Algorithm SHA256
 | [`docs/RELEASE_NOTES.txt`](docs/RELEASE_NOTES.txt) | 版本说明 |
 | [`SECURITY.md`](SECURITY.md) | 安全问题报告方式 |
 
-发布前已做的核验：两个 ZIP 均通过完整性测试（`unzip -t`）；macOS 包在 Apple 芯片 Mac 上以模拟授权服务完成机器码生成、试用登记、工作台启动与页面渲染冒烟测试，x64 运行时已确认可在 Rosetta 下启动；Windows 包为交叉核对包结构、运行时代码与静态资源，未在 Windows 实机重新验收。
+发布前已做的核验：两个 ZIP 均通过完整性测试（`unzip -t`）；macOS 包在 Apple 芯片 Mac 上以模拟授权服务完成机器码生成、3 天试用登记、工作台启动、页面渲染、「关于」页文案核对与主体档案保存落盘冒烟测试，x64 运行时已确认可在 Rosetta 下启动；Windows 包为交叉核对包结构、编码（批处理 GBK 与文档 UTF-8 BOM）、运行时脚本与静态资源，未在 Windows 实机重新验收。
 
 ## 联系我们
 
