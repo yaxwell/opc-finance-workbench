@@ -23,3 +23,5 @@ Thumbs.db
 .vscode/
 *.swp
 __MACOSX/
+.v2c/
+.video_agent/

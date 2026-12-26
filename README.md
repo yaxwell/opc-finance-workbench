@@ -44,14 +44,16 @@
 
 | 平台 | 发布文件 | 大小 | 系统要求 |
 | --- | --- | --- | --- |
-| Windows 64 位 | `OPCFinanceAgent_Portable_1.5.1_免安装版.zip` | 43.4 MB | Windows 64 位（x64），包内自带 Node.js 运行时，无需安装其他依赖 |
-| macOS 通用 | `OPCFinanceAgent_1.5.1_macOS_通用免安装版.zip` | 87.2 MB | macOS 13.5 及以上，同时支持 Apple 芯片（arm64）与 Intel 64 位（x64） |
+| Windows 64 位 | `OPCFinanceAgent_Portable_1.5.1_Windows-x64.zip` | 43.4 MB | Windows 64 位（x64），包内自带 Node.js 运行时，无需安装其他依赖 |
+| macOS 通用 | `OPCFinanceAgent_1.5.1_macOS-universal.zip` | 87.2 MB | macOS 13.5 及以上，同时支持 Apple 芯片（arm64）与 Intel 64 位（x64） |
+
+> Release 附件名使用 ASCII；解压后的顶层目录分别为 `TransparentFinanceAgent/`（Windows，内含 `启动记账工作台.bat`）与 `技赏 OPC 记账工作台/`（macOS，内含 `启动记账工作台.command`）。
 
 **下载后请校验 SHA-256**（与 Release 附件 `SHA256SUMS.txt` 及仓库内 [`SHA256SUMS.txt`](SHA256SUMS.txt) 一致）：
 
 ```text
-7c8befda10b090541cb97754680d12dc18ed1c677f52d826437972b4923d1db5  OPCFinanceAgent_Portable_1.5.1_免安装版.zip
-bf5e8316e0fe10119012a4eb50169415d1cedb39958cfd1fac5f6d3c5a7ebeb8  OPCFinanceAgent_1.5.1_macOS_通用免安装版.zip
+7c8befda10b090541cb97754680d12dc18ed1c677f52d826437972b4923d1db5  OPCFinanceAgent_Portable_1.5.1_Windows-x64.zip
+bf5e8316e0fe10119012a4eb50169415d1cedb39958cfd1fac5f6d3c5a7ebeb8  OPCFinanceAgent_1.5.1_macOS-universal.zip
 ```
 
 ```bash
@@ -59,7 +61,7 @@ bf5e8316e0fe10119012a4eb50169415d1cedb39958cfd1fac5f6d3c5a7ebeb8  OPCFinanceAgen
 shasum -a 256 -c SHA256SUMS.txt
 
 # Windows PowerShell
-Get-FileHash .\OPCFinanceAgent_Portable_1.5.1_免安装版.zip -Algorithm SHA256
+Get-FileHash .\OPCFinanceAgent_Portable_1.5.1_Windows-x64.zip -Algorithm SHA256
 ```
 
 > macOS 包由终端启动，未做 Apple 开发者签名与公证：若系统拦截，请先核实文件来源与校验值，再按 Apple 官方说明前往「系统设置 → 隐私与安全性」处理本次打开；如出现恶意软件或文件损坏警告，请停止运行并重新核对文件，不要关闭系统安全保护。
